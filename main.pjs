@@ -1,0 +1,8 @@
+ai = {import:ai-text-plugin}
+kv = {import:kv-plugin}
+
+$meta
+  title = Brain Library
+  description = Copy-paste Mascot Si brain personas and the mascot-brain module for the Sinfinite generator. Perchance AI when hosted; offline canned replies + local Paradee neural voices on GitHub Pages. Module source lives in src/mascot-brain/ (core.js, ui.js, voice.js, gemini-voice.js, brain.css).
+  header
+    mode = minimal

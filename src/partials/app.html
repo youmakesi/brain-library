@@ -1,0 +1,86 @@
+<h1>Brain Library</h1>
+<p id="brainOutputEl" style="margin:1em auto; padding:0 1em; max-width:700px;"></p>
+<button id="brainRandomizeBtn" onclick="update()">randomize</button>
+<br>
+<style> html { color-scheme: dark; } </style>
+
+<!-- ============ MASCOT BRAIN (additive module — panel HTML here; JS/CSS live in src/mascot-brain/ — copy those files + this panel into Sinfinite / AI Tape Deck) ============ -->
+
+<div id="mascotBrainCtn">
+  <h2 id="brainTitleEl">Brain Loaded: Mascot Si — Core</h2>
+  <div class="row"><span>Host mode: <strong id="brainModeEl">detecting…</strong></span> <span class="dim" id="brainStatusEl"></span></div>
+  <div class="row" id="brainLinksRowEl"><a id="brainTapeDeckLinkEl" href="https://perchance.org/ai-tape-deck" target="_blank" rel="noopener">AI Tape Deck ↗</a> <a href="https://perchance.org/sinfinite-backup" target="_blank" rel="noopener">Sinfinite ↗</a> <a href="https://youmakesi.github.io/parrot-mode/" target="_blank" rel="noopener">Parrot Mode (GitHub) ↗</a> <span class="dim">· tapes play there, brains are catalogued here</span></div>
+  <div class="row">
+    <label>Persona <select id="brainPersonaSel"></select></label>
+    <label>Spoken voice <select id="brainVoiceNameSel"></select></label>
+    <label>Dialogue <select id="brainVoiceSel"><option value="perchance_ai">Perchance AI</option><option value="browser_tts">Offline canned</option></select></label>
+    <label>Hardware <select id="brainHwSel"><option value="desk_tethered">desk_tethered</option><option value="bluetooth_companion">bluetooth_companion</option><option value="standalone_walker">standalone_walker</option></select></label>
+    <label>Gemini voice <select id="brainGeminiVoiceSel"><option value="__off">Off (use Paradee)</option><option value="auto">Auto per brain</option><option value="Aoede">Aoede</option><option value="Leda">Leda</option><option value="Zephyr">Zephyr</option><option value="Kore">Kore</option><option value="Puck">Puck</option><option value="Charon">Charon</option><option value="Fenrir">Fenrir</option></select></label>
+    <label>Gemini API key <input id="brainGeminiKeyEl" type="password" size="18" placeholder="AIza… (optional)" autocomplete="off"> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" title="Get a Gemini API key from Google AI Studio">?</a></label>
+    <button id="brainGeminiSaveBtn" type="button">Save Gemini key</button>
+  </div>
+  <div class="row dim"><span>Your key is saved only on this device and sent only to Google's Gemini API to verify on save and when a Gemini voice speaks.</span></div>
+  <label>Current context / system prompt</label>
+  <textarea id="brainContextTa" rows="3"></textarea>
+  <div class="row"><input id="brainLineInput" type="text" size="38" placeholder="Say something to the loaded brain…">
+    <button id="brainSendBtn" type="button">Send</button><button id="brainStopBtn" type="button">Stop</button>
+    <span id="brainLoadingEl">Brain is thinking</span></div>
+  <small>Perchance mode: your line and the active system prompt are sent to the Perchance ai-text plugin, and the brain JSON is optionally mirrored to the kv plugin on this device. Offline dialogue uses canned lines generated on this device. Paradee spoken voices are synthesized locally in your browser (first use downloads a ~20 MB runtime; your text never leaves the device for Paradee speech), falling back to your browser's system voice if the engine can't load. If you save a Gemini API key and pick a Gemini voice, that speech text is sent to Google's Gemini API instead. Nothing else is sent anywhere.</small>
+  <div id="brainReplyEl"></div><div id="brainLogEl"></div>
+
+  <h3>Memory slots (max 8)</h3>
+  <div class="row"><span>Active slot: <strong id="brainActiveSlotEl">none</strong></span>
+    <input id="brainSlotLabelInput" type="text" size="24" placeholder="Slot label (optional)">
+    <button id="brainSaveSlotBtn" type="button">Save current context as slot</button></div>
+  <div id="brainSlotListEl"></div>
+
+  <h3>Brain catalog (<span id="brainCatalogCountEl">0</span> brains — add more any time)</h3>
+  <div id="brainPersonaListEl"></div>
+  <div id="brainPersonaInfoEl" class="dim"></div>
+
+  <h3>Brain tape — carry a brain to another page</h3>
+  <div class="dim">A tape is one JSON card holding a brain's name, prompt and canned replies — its top-level name/prompt match the <a href="https://perchance.org/ai-tape-deck" target="_blank" rel="noopener">AI Tape Deck</a> cartridge format. On a page running this module (Sinfinite), paste the card above and press Import tape. On the Tape Deck itself, paste the label into Cartridge label and the prompt into System prompt, then press Save Cartridge.</div>
+  <textarea id="brainTapeTa" rows="4" placeholder="Paste a brain tape here, then press Import tape…"></textarea>
+  <div class="row"><button id="brainCopyTapeBtn" type="button">Copy active brain tape</button>
+    <button id="brainImportTapeBtn" type="button">Import tape and play it</button></div>
+
+  <h3>Handoff — for the AI Tape Deck bot</h3>
+  <div class="dim">Copy this handoff into the AI Tape Deck generator so that bot does the same in reverse: links back to this library (including a little miniature tape-deck floating button/window styled to match this page, so visitors load tapes from here without leaving the deck), accepts tapes, and plays brains on the deck.</div>
+  <textarea id="brainHandoffTa" rows="7"></textarea>
+  <div class="row"><button id="brainCopyHandoffBtn" type="button">Copy handoff for AI Tape Deck</button></div>
+
+  <h3>Self-test</h3>
+  <div class="row"><button id="brainDiagBtn" type="button">Run diagnostics</button></div>
+  <div id="brainDiagOutEl">Diagnostics have not run yet.</div>
+  <p id="brainDiagSummaryEl"></p>
+</div>
+
+
+<!-- ============ /MASCOT BRAIN ============ -->
+<br />
+<details id="brainDebriefEl">
+<summary>📼 How it was made (debrief)</summary>
+<h3>Overview</h3>
+<p>Brain Library is the catalog of Mascot Si brain personas. The shipped page loads linked source files (<code>src/mascot-brain/brain.css</code>, <code>core.js</code>, <code>ui.js</code>, <code>voice.js</code>, <code>gemini-voice.js</code>) from <code>index.html</code>; a paste-anywhere panel is assembled only by <code>src/tools/build.js</code> for copying onto a host page. Nothing in the panel alters host artwork, layers, styling, or audio.</p>
+<h3>Source tree</h3>
+<ul>
+<li><code>src/mascot-brain/core.js</code> -&gt; <code>PERSONAS</code> catalog (Mascot_Si_Core first/default), <code>normalize()</code> storage migration, <code>setPersona()</code> (spoken-voice switch, lip-sync event, load zip), <code>exportTape()</code>/<code>importTape()</code>, framed-embed link hiding, Tape Deck embed link dimming.</li>
+<li><code>src/mascot-brain/ui.js</code> -&gt; cassette rendering (<code>renderPersonas()</code>), dialogue routing (<code>sendDialogue()</code>), <code>speak()</code> dispatcher, <code>runDiagnostics()</code>, <code>handoffText()</code>.</li>
+<li><code>src/mascot-brain/voice.js</code> -&gt; Paradee engine, preloaded locally in the browser; reuses a host Sinfinite engine when present.</li>
+<li><code>src/mascot-brain/gemini-voice.js</code> -&gt; Gemini Voice Module (subsection below).</li>
+<li><code>src/tools/build.js</code>, <code>verify.js</code>, <code>test.js</code> -&gt; build / verify / test tooling (rebuild-match, debrief cap, marker checks, parse + helper checks).</li>
+</ul>
+<h3>Gemini Voice Module</h3>
+<p>Where it lives: <code>src/mascot-brain/gemini-voice.js</code>, loaded after <code>voice.js</code>, modelled on Sinfinite bot-core <code>geminiRestSynth()</code> (REST only, no Live WebSocket). <code>synth()</code> posts to the Gemini TTS REST endpoint and wraps the returned PCM in a WAV blob for playback (4000-char slice, 60s synth / 20s verify abort timeouts, WAV-or-PCM replies handled like the sister sites); <code>pickGeminiVoice()</code> resolves the per-brain/auto pick.</p>
+<p>Save gate: <code>verifyKey()</code> pings <code>GET /v1beta/models</code> with <code>x-goog-api-key</code> and stores the key only when Google answers ok — a failed verification stores nothing. Voices: Aoede, Leda, Zephyr, Kore, Puck, Charon, Fenrir, plus Auto (mapped from each brain's Paradee profile) and Off.</p>
+<p>Storage: <code>localStorage brainlibrary.gemini_key</code> and <code>brainlibrary.gemini_voice</code> only — separate from <code>sinfinite_mascot_brain_v1</code>. Privacy: the key is saved only on this device and sent only to Google's Gemini API to verify on save and when a Gemini voice speaks.</p>
+<p>Fallback chain: Gemini (when a key is saved and a Gemini voice is picked) -&gt; Paradee (<code>voice.js</code>) -&gt; browser <code>speechSynthesis</code>. Test-mode speech generates without playing and falls back the same way.</p>
+<h3>Tapes and embed readiness</h3>
+<p>Tape cards carry top-level <code>name + prompt</code> matching the AI Tape Deck cartridge shape (<code>aitapedeck.tapes</code>; label ≤40 chars, prompt ≥20), plus the rich <code>persona</code> card. When framed inside another generator's floating window, the outbound header links hide; when the Tape Deck embed posts <code>ai-tape-deck-embed message (disableTapeDeckLink: true)</code> from an allowlisted origin, the AI Tape Deck header link dims and stops opening a new tab (the embed sandbox has no popups).</p>
+<h3>Wrap-up protocol</h3>
+<p>Run <code>src/tools/verify.js</code> and <code>src/tools/test.js</code> clean, then run <code>src/tools/build.js</code> to rebuild the paste-anywhere panel, append the verified summary to this debrief (overflow goes to <code>src/docs/debrief_archive.md</code>, append-only), and paste the verify/test/build outputs with the handoff.</p>
+<h3>Changelog</h3>
+<ul>
+<li>v1.7 readiness (2026-12-17): Gemini voice module (verify-on-save, 7 voices + auto, WAV playback, Paradee/browser fallback), Tape Deck embed postMessage link dimming, src/tools build/verify/test, this debrief. Linked-src delivery and GitHub Pages offline mode unchanged.</li>
+</ul>
+</details>

@@ -1,0 +1,58 @@
+/* Mascot Brain panel — dark retro tape-deck theme (matches the AI Tape Deck chassis) */
+body{background:#141414;color:#e8e4d8;font-family:system-ui,sans-serif}
+h1{font-family:ui-monospace,"Courier New",monospace;font-size:1.3em;letter-spacing:.14em;text-align:center;margin:.7em 0 .3em;color:#e8e4d8}
+#brainOutputEl{font-family:ui-monospace,"Courier New",monospace;font-size:.85em;color:#b8b2a2}
+#brainRandomizeBtn{background:#262626;color:#e8e4d8;border:2px solid #d8d2c4;border-radius:6px;padding:6px 16px;font-weight:700;cursor:pointer}
+#brainRandomizeBtn:hover{background:#e8e4d8;color:#111}
+#mascotBrainCtn{max-width:760px;margin:1em auto;text-align:left;background:#1a1a1a;border:3px solid #d8d2c4;border-radius:12px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.55);color:#e8e4d8;font-family:system-ui,sans-serif}
+#mascotBrainCtn h2{margin:.1em 0 .4em;font-size:1.15em;font-family:ui-monospace,"Courier New",monospace;letter-spacing:.05em}
+#mascotBrainCtn h3{margin:.9em 0 .3em;font-family:ui-monospace,"Courier New",monospace;font-size:.95em;letter-spacing:.08em;color:#f0e9d2}
+#mascotBrainCtn .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.5em 0}
+#mascotBrainCtn label{font-size:.85em;color:#cfc9b8}
+#mascotBrainCtn textarea,#mascotBrainCtn input[type=text],#mascotBrainCtn select{background:#121212;color:#e8e4d8;border:2px solid #6f6a5e;border-radius:6px;padding:6px 8px;font:inherit}
+#mascotBrainCtn textarea{width:100%;box-sizing:border-box}
+#mascotBrainCtn select:focus,#mascotBrainCtn textarea:focus,#mascotBrainCtn input[type=text]:focus{outline:2px solid #7fe3d0;outline-offset:1px}
+#mascotBrainCtn button:not(.tape){background:#262626;color:#e8e4d8;border:2px solid #d8d2c4;border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer}
+#mascotBrainCtn button:not(.tape):hover{background:#e8e4d8;color:#111}
+#mascotBrainCtn a{color:#7fe3d0}
+#brainReplyEl,#brainLogEl{white-space:pre-wrap;background:#0d0d0d;border:1px solid #4a463c;border-radius:8px;padding:8px 10px;min-height:2.2em;margin:.5em 0;color:#e8e4d8}
+#brainLogEl>div{background:#222;border:1px solid #3a372f;border-left:4px solid #2aa79b;border-radius:6px;padding:6px 9px;margin:0 0 6px;color:#e8e4d8;white-space:pre-wrap}
+#brainDiagOutEl{white-space:pre-wrap;font-family:ui-monospace,"Courier New",monospace;font-size:.85em;background:#0d0d0d;border:1px solid #4a463c;border-radius:8px;padding:8px 10px;margin:.5em 0;color:#cfc9b8}
+#mascotBrainCtn .slot{border:1px solid #555;border-radius:8px;padding:6px 10px;margin:.4em 0;background:rgba(255,255,255,.04)}
+#brainPersonaListEl{display:flex;flex-wrap:wrap;gap:10px;margin:.4em 0}
+.tape-wrap{display:flex;flex-direction:column;gap:3px;width:150px}
+button.tape{position:relative;height:92px;border:2px solid #222;border-radius:8px;cursor:pointer;color:#111;font-family:inherit;padding:0;overflow:hidden;background:linear-gradient(#ffe27a,#f2b63c);box-shadow:inset 0 0 0 3px rgba(0,0,0,.10),2px 3px 0 rgba(0,0,0,.35)}
+.tape-wrap:nth-child(3n+2) button.tape{background:linear-gradient(#7fe3d0,#2aa79b)}
+.tape-wrap:nth-child(3n+3) button.tape{background:linear-gradient(#ffb3c8,#f2709c)}
+button.tape::before{content:"";position:absolute;inset:3px;border-radius:6px;pointer-events:none;background:radial-gradient(circle at 9px 9px,#555 2px,transparent 3px),radial-gradient(circle at calc(100% - 9px) 9px,#555 2px,transparent 3px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#555 2px,transparent 3px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#555 2px,transparent 3px)}
+button.tape.active{outline:3px solid #e8e4d8;box-shadow:inset 0 0 0 3px rgba(0,0,0,.15),3px 4px 0 rgba(0,0,0,.45)}
+.tape-name{display:block;margin:9px 11px 0;background:#fff8e6;border:1px solid #8a7a4d;border-radius:3px;padding:3px 4px;font-weight:700;font-size:.76em;line-height:1.15;transform:rotate(-1deg)}
+.tape-window{display:flex;justify-content:space-between;margin:11px 18px 0;background:rgba(20,16,8,.82);border-radius:14px;padding:5px 12px}
+.reel{width:20px;height:20px;border-radius:50%;border:2px solid #ddd;background:conic-gradient(#eee 0 12%,#777 0 25%,#eee 0 37%,#777 0 50%,#eee 0 62%,#777 0 75%,#eee 0 87%,#777 0)}
+button.tape.active .reel{animation:tapeSpin 1.4s linear infinite}
+@keyframes tapeSpin{to{transform:rotate(360deg)}}
+.tape-sub{display:block;font-size:.6em;font-weight:700;letter-spacing:.14em;margin-top:7px}
+.tape-copy{font-size:.72em;padding:2px 4px;cursor:pointer}
+#mascotBrainCtn .dim{opacity:.85;font-size:.85em;color:#cfc9b8}
+#brainLoadingEl{display:none}#brainLoadingEl.on{display:inline}
+#brainLoadingEl::after{content:"...";animation:brainDots 1s steps(4) infinite}
+@keyframes brainDots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+/* Narrow embeds (e.g. the 420px floating window on AI Tape Deck) */
+@media (max-width:480px){
+ body{margin:0}
+ h1{font-size:1.1em;margin:.5em 0 .2em}
+ #mascotBrainCtn{margin:.5em auto;padding:10px;border-width:2px;border-radius:10px}
+ #mascotBrainCtn h2{font-size:1.05em}
+ #mascotBrainCtn .row>label{flex:1 1 150px}
+ #mascotBrainCtn select,#mascotBrainCtn input[type=text]{width:100%;box-sizing:border-box;min-width:0}
+ #brainLineInput{flex:1 1 180px}
+ .tape-wrap{flex:1 1 150px;width:auto}
+ button.tape{height:86px}
+}
+.mb-embedded #brainLinksRowEl{display:none}
+#brainDebriefEl{max-width:760px;margin:1em auto;background:#1a1a1a;border:3px solid #d8d2c4;border-radius:12px;padding:12px 16px;color:#e8e4d8}
+#brainDebriefEl summary{font-family:ui-monospace,"Courier New",monospace;font-weight:700;letter-spacing:.05em;cursor:pointer}
+#brainDebriefEl h3{font-family:ui-monospace,"Courier New",monospace;font-size:.95em;letter-spacing:.08em;color:#f0e9d2;margin:.9em 0 .3em}
+#brainDebriefEl code{background:#0d0d0d;border:1px solid #4a463c;border-radius:4px;padding:0 4px;font-size:.85em}
+#brainDebriefEl a{color:#7fe3d0}
+@media (max-width:480px){#brainDebriefEl{margin:.5em auto;padding:10px;border-width:2px}}
